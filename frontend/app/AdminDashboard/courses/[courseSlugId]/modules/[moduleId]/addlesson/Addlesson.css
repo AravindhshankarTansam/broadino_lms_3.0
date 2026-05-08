@@ -1,0 +1,929 @@
+
+/* ═══════════════════════════════════════════════════════
+   Addlesson.css — all original styles preserved exactly,
+   new styles appended at the bottom.
+   Do NOT change any existing classnames.
+═══════════════════════════════════════════════════════ */
+/* FIX: make lesson list clearly visible */
+/* .lesson-list {
+  margin-top: 30px;
+  padding: 10px 20px;
+} */
+
+/* FIX: ensure it doesn't hide under header */
+.cr-page {
+  padding-bottom: 40px;
+}
+
+/* FIX: add slight separation */
+.lesson-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 16px;
+  border-radius: 12px;
+
+  background: #ffffff !important;   /* 🔥 FORCE SOLID */
+  border: 1px solid rgba(148, 17, 122, 0.2) !important;
+
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08) !important;
+
+  position: relative;  /* 🔥 prevent parent effect */
+  z-index: 1;
+
+  transition: all 0.2s ease;
+}
+.lesson-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+.lesson-materials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* CARD */
+.lesson-material-card {
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* HEADER */
+.lesson-material-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fafafa;
+  font-weight: 600;
+  color: #94117A;
+}
+
+.lesson-material-header:hover {
+  background: #f4f4f5;
+}
+
+/* BODY */
+.lesson-material-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* DELETE */
+.lesson-delete {
+  color: #e11d48;
+  cursor: pointer;
+}
+
+/* TOGGLE */
+.lesson-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* SMALL UPLOAD BUTTON */
+.upload-btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #94117A;
+  color: #94117A;
+  font-size: 12px;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-btn:hover {
+  background: #94117A;
+  color: white;
+}
+
+/* ADD OPTION LINK */
+.link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* SAVE BUTTON */
+.lesson-save-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.lesson-save-btn {
+  background: #94117A;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.lesson-save-btn:hover {
+  opacity: 0.9;
+}
+
+/* disabled state for save button */
+.lesson-save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* LESSON LIST */
+/* .lesson-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+} */
+
+/* .lesson-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+} */
+
+.lesson-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lesson-list {
+  margin-top: 30px;
+  padding: 16px;
+  border-radius: 16px;
+  background: transparent;
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-sub {
+  font-size: 13px;
+  color: #444; /* was too light */
+}
+
+.lesson-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.lesson-dropdown {
+  /* width: calc(100% - 40px); */
+  margin: 0 20px 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #ffffff !important;
+  border: 1px solid #eee;
+}
+
+.lesson-dropdown-section {
+  margin-bottom: 12px;
+}
+
+.lesson-dropdown-section:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-dropdown-section strong {
+  display: block;
+  font-size: 13px;
+  color: #94117A;
+  margin-bottom: 6px;
+}
+
+.lesson-dropdown-item {
+  font-size: 13px;
+  color: #444;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.lesson-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+/* ─────────────────────────────────────────────────────
+   NEW additions — no existing classnames changed
+───────────────────────────────────────────────────── */
+
+/* Cancel button in form header */
+.lesson-cancel-btn {
+  background: transparent;
+  border: 1.5px solid #d4d4d8;
+  color: #71717a;
+  padding: 7px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.lesson-cancel-btn:hover {
+  background: #f4f4f5;
+  color: #3f3f46;
+}
+
+/* Empty state shown when no lessons and form is closed */
+.lesson-empty-state {
+  margin-top: 32px;
+  text-align: center;
+  color: #a1a1aa;
+  font-size: 14px;
+  padding: 2rem;
+  border: 2px dashed #e4d4f0;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.6);
+}
+
+.lesson-empty-state p {
+  margin: 0;
+  line-height: 1.6;
+}
+/* NEW: material warning inside form */
+.material-warning {
+  font-size: 11px;
+  color: #e11d48;
+  background: #fff1f2;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #fecdd3;
+}
+/* NEW: material options row */
+.material-options {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+/* NEW: toast spacing fix */
+.react-hot-toast {
+  font-size: 14px;
+}
+
+/* NEW: download badge */
+.download-badge {
+  font-size: 10px;
+  background: #ecfdf5;
+  color: #047857;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ================= VIEWER MODAL ================= */
+
+.viewer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+.viewer-modal {
+  width: 80%;
+  max-width: 900px;
+  height: 80%;
+
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  animation: modalFade 0.2s ease;
+}
+
+@keyframes modalFade {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* HEADER */
+.viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+
+  font-weight: 600;
+  color: #94117A;
+}
+
+/* CLOSE BUTTON */
+.viewer-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #94117A;
+}
+
+/* BODY */
+.viewer-body {
+  position: relative;
+  flex: 1;
+  display: block;        /* 🔥 CHANGE */
+  overflow: hidden;      /* 🔥 IMPORTANT */
+  background: #f9fafb;
+}
+
+/* FILE STYLES */
+.viewer-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.viewer-body img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.viewer-body video {
+  width: 100%;
+  height: 100%;
+}
+
+.viewer-center {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-body img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 80px;
+  align-content: center;
+  justify-content: center;
+
+  font-size: 32px;                 /* 🔥 bigger */
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.1);      /* 🔥 darker */
+
+  transform: rotate(-25deg);
+}
+
+@media (max-width: 320px) {
+
+  .cr-page {
+    padding: 10px;
+  }
+
+  .cr-page__title {
+    font-size: 16px;
+  }
+
+  .lesson-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .lesson-actions {
+    width: 100%;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lesson-actions button {
+    margin-left: 0;
+  }
+
+  .lesson-dropdown {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .lesson-save-wrap {
+    justify-content: center;
+  }
+
+  .lesson-save-btn {
+    width: 100%;
+  }
+}
+@media (max-width: 375px) {
+
+  .lesson-item {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lesson-material-body {
+    padding: 12px;
+  }
+
+  .upload-btn {
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+
+  .cr-page {
+    padding: 14px;
+  }
+
+  .lesson-title {
+    font-size: 14px;
+  }
+
+  .lesson-sub {
+    font-size: 12px;
+  }
+}
+
+.quiz-settings-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.quiz-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #94117A;
+  margin-bottom: 14px;
+}
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.field label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.quiz-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 475px) {
+
+  .lesson-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .lesson-dropdown-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 768px) {
+
+  .cr-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cr-btn--pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .lesson-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lesson-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .viewer-modal {
+    width: 95%;
+    height: 70%;
+  }
+}
+@media (max-width: 1024px) {
+
+  .cr-page {
+    padding: 20px;
+  }
+
+  .lesson-item {
+    padding: 12px;
+  }
+}
+@media (max-width: 1330px) {
+
+  .cr-page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}
+
+/* ================================================
+   UI polish layer (non-breaking additions only)
+================================================ */
+:root {
+  --lesson-brand: #94117a;
+  --lesson-border-soft: rgba(148, 17, 122, 0.2);
+  --lesson-shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.06);
+  --lesson-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.1);
+  --lesson-focus-ring: 0 0 0 3px rgba(148, 17, 122, 0.2);
+}
+
+.lesson-item,
+.lesson-material-card,
+.lesson-dropdown,
+.quiz-settings-card {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lesson-item {
+  border-color: var(--lesson-border-soft) !important;
+  box-shadow: var(--lesson-shadow-soft) !important;
+}
+
+.lesson-item:hover {
+  box-shadow: var(--lesson-shadow-hover);
+}
+
+.lesson-title {
+  color: #94117a;
+  font-weight: 600;
+}
+
+.lesson-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lesson-actions button,
+.lesson-save-btn,
+.lesson-cancel-btn,
+.viewer-close,
+.upload-btn,
+.link-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.lesson-actions button:hover,
+.viewer-close:hover {
+  background: rgba(148, 17, 122, 0.08);
+  border-radius: 8px;
+}
+
+.lesson-actions button:focus-visible,
+.lesson-save-btn:focus-visible,
+.lesson-cancel-btn:focus-visible,
+.viewer-close:focus-visible,
+.upload-btn:focus-visible,
+.link-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--lesson-focus-ring);
+}
+
+.lesson-material-header {
+  transition: background-color 0.2s ease;
+}
+
+.lesson-material-header:focus-visible {
+  outline: none;
+  box-shadow: inset var(--lesson-focus-ring);
+}
+
+.lesson-dropdown-item {
+  line-height: 1.45;
+}
+
+.lesson-save-btn {
+  background: linear-gradient(135deg, #94117a 0%, #7a0e65 100%);
+}
+
+.lesson-save-btn:hover:not(:disabled) {
+  opacity: 1;
+  filter: brightness(1.05);
+}
+
+.lesson-save-btn:disabled {
+  filter: grayscale(0.1);
+}
+
+.viewer-modal {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 768px) {
+  .lesson-list {
+    margin-top: 20px;
+    padding: 12px;
+  }
+
+  .lesson-dropdown {
+    margin: 0 0 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .material-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .lesson-save-wrap {
+    justify-content: stretch;
+  }
+
+  .lesson-save-btn,
+  .lesson-cancel-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Quiz builder polish */
+.quiz-settings-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fcf8ff 100%);
+  border: 1px solid rgba(148, 17, 122, 0.14);
+}
+
+.quiz-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.2px;
+}
+
+.quiz-grid .field label {
+  font-weight: 600;
+  color: #52525b;
+}
+
+.quiz-toggle-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #e4e4e7;
+  background: #fafafa;
+}
+
+.quiz-toggle-item input {
+  accent-color: var(--lesson-brand);
+}
+
+.quiz-builder-card {
+  border-color: rgba(148, 17, 122, 0.16);
+}
+
+.quiz-type-badge {
+  margin-left: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background: #f3e5ff;
+  color: #94117a;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.qb-option-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.qb-option-correct {
+  accent-color: var(--lesson-brand);
+  width: 16px;
+  height: 16px;
+}
+
+.quiz-meta-note {
+  font-size: 12px;
+  color: #71717a;
+  background: #fafafa;
+  border: 1px solid #ececf0;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+@media (max-width: 768px) {
+  .quiz-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .quiz-toggles {
+    gap: 8px;
+  }
+
+  .quiz-toggle-item {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+.lesson-wrapper {
+  width: 100%;
+}
+
+.lesson-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-left {
+  gap: 12px !important;
+}
+
+.lesson-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-dropdown {
+  margin: 8px 0 0 0 !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  border-radius: 12px;
+}
+
+.lesson-dropdown-section {
+  padding-top: 4px;
+}
+
+.lesson-dropdown-item {
+  justify-content: space-between;
+}
+
+.quiz-type-badge {
+  margin-left: 8px;
+}
+
+.download-badge {
+  margin-left: 6px;
+}
+
+.quiz-preview {
+  padding: 16px;
+  display: block; /* force block */
+}
+
+.quiz-question {
+  margin-bottom: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;   /* 🔥 THIS FIXES LINE ISSUE */
+  gap: 8px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  border: 1px solid transparent;
+  position: relative; /* needed for tick */
+}
+
+/* ✅ CORRECT OPTION STYLE */
+.quiz-option.correct {
+  background: #e6f9f0;
+  border: 1px solid #10b981;
+  color: #065f46;
+  font-weight: 500;
+}
+
+/* ✅ TICK SYMBOL */
+.quiz-option.correct::after {
+  content: "✔";
+  position: absolute;
+  right: 12px;
+  color: #10b981;
+  font-weight: bold;
+  font-size: 16px;
+}
+/* make sure text doesn't inline collapse */
+.option-text {
+  display: block;
+  flex: 1;
+}
+
+.quiz-input-preview input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f9fafb;
+  cursor: not-allowed;
+}
+
+.quiz-upload-preview {
+  margin-top: 10px;
+}
+
+.upload-btn-preview {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  border: none;
+  color: #555;
+  cursor: not-allowed;
+}
+
+.quiz-note {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}

@@ -1,0 +1,13 @@
+# Uploads (user files)
+uploads/
+
+# SCORM / storage
+storage/
+
+# Optional
+*.log
+.env
+node_modules/
+
+frontend/AGENTS.md
+frontend/CLAUDE.md

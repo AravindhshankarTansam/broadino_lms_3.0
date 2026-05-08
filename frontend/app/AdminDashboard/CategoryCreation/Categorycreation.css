@@ -1,0 +1,415 @@
+/* ══════════════════════════════════════════════════════════
+   Category Creation — Broadino Figma design
+   Screens 9, 10, 11
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Page wrapper ───────────────────────────────────── */
+.bcat-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* ── Header row: title + add button ────────────────── */
+.bcat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bcat-header__title {
+  font-family: 'Arial Helvetica','Georgia', serif;
+  font-size: 24px;
+  
+  font-weight: 700;
+  /* Maroon/purple — exact Figma title colour */
+  color: #7b1fa2;
+  letter-spacing: -0.02em;
+}
+
+/* ── Search row — horizontally centred ─────────────── */
+.bcat-search-row {
+  display: flex;
+  justify-content: center;
+}
+
+.bcat-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+}
+
+.bcat-search__icon {
+  position: absolute;
+  left: 14px;
+  color: #94117A;
+  pointer-events: none;
+}
+
+.bcat-search__input {
+  width: 100%;
+  padding: 11px 36px 11px 40px;
+  border: 1.5px solid #ce93d8;     /* light purple border */
+  border-radius: 30px;              /* fully rounded — Figma */
+  font-size: 14px;
+  color: #3f3f46;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.bcat-search__input::placeholder { color: #b0b0bc; }
+
+.bcat-search__input:focus {
+  border-color: #94117A;
+  box-shadow: 0 0 0 3px rgba(156,39,176,0.12);
+}
+
+.bcat-search__clear {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #bbb;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+}
+.bcat-search__clear:hover { color: #e53935; }
+
+/* ── Table wrapper ──────────────────────────────────── */
+.bcat-table-wrap {
+  /* Semi-transparent white card — lets STEM bg show through */
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  overflow: hidden;
+overflow-x: auto;
+  border: 1px solid rgba(200, 150, 220, 0.25);
+}
+
+.bcat-loading {
+  padding: 2rem;
+  text-align: center;
+  color: #94117A;
+  font-size: 14px;
+}
+
+/* ── Table ─────────────────────────────────────────── */
+.bcat-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Header row — solid purple, Figma exact */
+.bcat-table__head-row {
+  background: #94117A;
+}
+
+.bcat-table__th {
+  padding: 11px 20px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.bcat-table__th--sno    { width: 80px; text-align: center; }
+.bcat-table__th--action { width: 120px; text-align: center; }
+
+/* Data rows */
+.bcat-table__row {
+  border-bottom: 1px solid rgba(200, 150, 220, 0.2);
+  transition: background 0.12s;
+}
+.bcat-table__row:hover {
+  background: rgba(243, 229, 255, 0.5);
+}
+.bcat-table__row:last-child {
+  border-bottom: none;
+}
+
+.bcat-table__td {
+  padding: 12px 20px;
+  font-size: 14px;
+  color: #3f3f46;
+}
+
+.bcat-table__td--sno    { text-align: center; color: #71717a; }
+.bcat-table__td--action { text-align: center; }
+
+.bcat-table__empty {
+  padding: 2.5rem;
+  text-align: center;
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+/* ── Action icon buttons ────────────────────────────── */
+.bcat-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.bcat-action-btn--edit {
+  color: #94117A;
+  margin-right: 4px;
+}
+.bcat-action-btn--edit:hover { background: rgba(156,39,176,0.10); }
+
+.bcat-action-btn--del { color: #e91e63; }
+.bcat-action-btn--del:hover { background: rgba(233,30,99,0.10); }
+
+/* ── Buttons ────────────────────────────────────────── */
+.bcat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 30px;             /* pill */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+/* "+ Add Category" — solid purple */
+.bcat-btn--add {
+  background: #94117A;
+  color: #ffffff;
+}
+.bcat-btn--add:hover  { background: #7b1fa2; }
+.bcat-btn--add:active { transform: scale(0.97); }
+
+/* Modal Cancel */
+.bcat-btn--cancel {
+  background: transparent;
+  color: #3f3f46;
+  border: 1.5px solid #d4d4d8;
+}
+.bcat-btn--cancel:hover { background: #f4f4f5; }
+
+/* Modal Save */
+.bcat-btn--save {
+  background: #94117A;
+  color: #ffffff;
+}
+.bcat-btn--save:hover    { background: #7b1fa2; }
+.bcat-btn--save:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Modal Delete */
+.bcat-btn--delete {
+  background: #e91e63;
+  color: #ffffff;
+}
+.bcat-btn--delete:hover { background: #c2185b; }
+
+/* ── Modal overlay ──────────────────────────────────── */
+.bcat-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+/* ── Modal card — Figma screen 11 ───────────────────── */
+.bcat-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2rem 2.25rem;
+  width: 100%;
+  max-width: 370px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  /* Slide-in */
+  animation: bcat-pop 0.18s ease;
+}
+
+@keyframes bcat-pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Modal title — purple serif, Figma */
+.bcat-modal__title {
+  font-family: 'Arial Helvetica','Georgia', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7b1fa2;
+  text-align: center;
+  margin: 0;
+}
+
+/* Modal input — rounded, placeholder "Category Name" */
+.bcat-modal__input {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid #d4d4d8;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #3f3f46;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bcat-modal__input::placeholder { color: #b0b0bc; }
+.bcat-modal__input:focus {
+  border-color: #9c27b0;
+  box-shadow: 0 0 0 3px rgba(156,39,176,0.12);
+}
+
+/* Modal action row */
+.bcat-modal__actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+/* Delete confirm icon */
+.bcat-modal__warn-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff3e0;
+  color: #f57c00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.bcat-modal__warn-body {
+  font-size: 14px;
+  color: #52525b;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── Toast ──────────────────────────────────────────── */
+.bcat-toast {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 200;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+  white-space: nowrap;
+  animation: bcat-toast-in 0.2s ease;
+}
+
+@keyframes bcat-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.bcat-toast--success { background: #1b5e20; color: #c8e6c9; }
+.bcat-toast--error   { background: #b71c1c; color: #ffcdd2; }
+.bcat-toast--warning { background: #e65100; color: #ffe0b2; }
+
+
+/* =========================
+   320px (small phones)
+========================= */
+@media (max-width: 320px) {
+  .bcat-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bcat-btn--add {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* =========================
+   375px
+========================= */
+@media (max-width: 375px) {
+  .bcat-search {
+    max-width: 100%;
+  }
+}
+
+/* =========================
+   420px
+========================= */
+@media (max-width: 420px) {
+  .bcat-table__th--action,
+  .bcat-table__td--action {
+    width: 80px;
+  }
+}
+
+/* =========================
+   475px
+========================= */
+@media (max-width: 475px) {
+  .bcat-table__td {
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   768px (tablet)
+========================= */
+@media (max-width: 768px) {
+  .bcat-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bcat-search-row {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================
+   1024px
+========================= */
+@media (max-width: 1024px) {
+  .bcat-page {
+    padding: 10px;
+  }
+}
+
+/* =========================
+   1330px
+========================= */
+@media (max-width: 1330px) {
+  .bcat-page {
+    max-width: 100%;
+  }
+}

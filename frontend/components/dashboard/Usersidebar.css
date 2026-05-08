@@ -1,0 +1,47 @@
+.usd-sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background: #fdeff5;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.usd-logo {
+  display: flex;
+  justify-content: center;
+}
+
+.usd-logo img {
+  width: 120px;
+}
+
+.usd-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.usd-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #555;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.usd-nav-item:hover {
+  background: #f9d7e6;
+  color: #94117a;
+}
+
+.usd-nav-item.active {
+  background: white;
+  color: #94117a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}

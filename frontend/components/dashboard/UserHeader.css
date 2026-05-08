@@ -1,0 +1,57 @@
+.uhd-header {
+  height: 70px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 24px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 9999;
+}
+
+.uhd-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  z-index: 10000;
+}
+
+.uhd-avatar {
+  width: 36px;
+  height: 36px;
+  background: #94117a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.uhd-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 160px;
+  background: #f8d7e3;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 9999;
+}
+
+.uhd-item {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.uhd-item:hover {
+  background: rgba(148,17,122,0.1);
+}
+
+.danger {
+  color: red;
+}

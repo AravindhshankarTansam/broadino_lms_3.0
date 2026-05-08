@@ -1,0 +1,128 @@
+.cr-page {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: rgba(255,255,255,0.3);
+}
+
+/* HEADER */
+.cr-page__header--glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cr-page__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cr-page__title--purple {
+  color: #94117A;
+}
+
+/* BUTTON */
+.cr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  border: none;
+}
+
+.cr-btn--pill {
+  border-radius: 999px;
+  background: #94117A;
+  color: white;
+}
+
+.cr-btn--primary {
+  background: #94117A;
+  color: white;
+}
+
+.cr-btn--outline {
+  border: 1px solid #94117A;
+  color: #94117A;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.cr-btn--outline:hover {
+  background: #94117A;
+  color: white;
+}
+
+.cr-btn--ghost-red {
+  color: red;
+  background: transparent;
+}
+
+/* FORM */
+.cr-form-wrap {
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.cr-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cr-form-header__title {
+  color: #94117A;
+  font-weight: 600;
+}
+
+.cr-form-grid {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cr-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* LIST */
+.cr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cr-course-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.cr-course-card__title {
+  color: #94117A;
+  font-weight: 600;
+}
+
+.cr-course-card__actions {
+  display: flex;
+  gap: 8px;
+}

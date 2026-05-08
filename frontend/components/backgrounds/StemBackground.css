@@ -1,0 +1,36 @@
+
+/* ══════════════════════════════════════════════════════════
+   StemBackground — full-screen fixed STEM illustration layer
+   ══════════════════════════════════════════════════════════
+   Place this behind ALL admin pages by adding <StemBackground />
+   in your AdminDashboard layout or root layout.
+   ══════════════════════════════════════════════════════════ */
+
+.stem-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;          /* sits behind everything */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ── The image itself ──────────────────────────────────── */
+.stem-bg__img {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/stem-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+
+  opacity: 0.15; /* EXACT figma behavior */
+}
+
+/* ── Soft white overlay — keeps text legible ───────────── */
+.stem-bg__overlay {
+  position: absolute;
+  inset: 0;
+  /* 70% white wash — matches the Figma "faded" look */
+  background: rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,238 @@
+/* ══════════════════════════════════════════════════════════
+   BroadinoSidebar — frosted pink-white card, purple pills
+   Exact match to Figma screens 9-11
+   ══════════════════════════════════════════════════════════ */
+
+.bsb {
+  width: 200px;
+  min-height: 100vh;
+  flex-shrink: 0;
+
+  /* Frosted glass — the pink tint from Figma */
+  background: rgba(255, 230, 240, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-right: 1px solid rgba(255, 180, 210, 0.35);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px 24px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Logo ──────────────────────────────────────────── */
+.bsb__logo {
+  margin-bottom: 36px;
+  padding-left: 4px;
+}
+
+.bsb__logo-broad {
+  display: block;
+  font-family: 'Anton', 'Arial Black', Impact, sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #1a237e;          /* dark navy — matches Figma */
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bsb__logo-tag {
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  display: flex;
+  gap: 3px;
+}
+
+.bsb__logo-innov { color: #e53935; }
+.bsb__logo-unl   { color: #1a237e; }
+
+/* ── Nav items ─────────────────────────────────────── */
+.bsb__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bsb__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 30px;             /* fully rounded pill */
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #7b1fa2;                  /* purple text */
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bsb__item:hover {
+  background: rgba(156, 39, 176, 0.12);
+}
+
+/* Active state — solid purple pill */
+.bsb__item--active {
+  background: #9c27b0;
+  color: #ffffff;
+}
+
+.bsb__item--active:hover {
+  background: #7b1fa2;
+}
+
+.bsb__item-icon {
+  flex-shrink: 0;
+  /* inherit colour from parent */
+}
+.bsb__logo {
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* NEW */
+.bsb__logo-img {
+  width: 140px;   /* adjust if needed */
+  height: auto;
+  object-fit: contain;
+}
+
+/* ── Dropdown / Group ──────────────────────────────── */
+.bsb__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bsb__item--dropdown {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.bsb__item--active-light {
+  background: rgba(156, 39, 176, 0.08);
+  color: #7b1fa2;
+}
+
+.bsb__subnav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 36px;
+  margin-top: 2px;
+}
+
+.bsb__subitem {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8e24aa;
+  text-decoration: none;
+  border-radius: 20px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bsb__subitem:hover {
+  background: rgba(156, 39, 176, 0.08);
+}
+
+.bsb__subitem--active {
+  background: rgba(156, 39, 176, 0.15);
+  color: #6a1b9a;
+  font-weight: 700;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* MOBILE SIDEBAR */
+@media (max-width: 768px) {
+  .bsb {
+    position: fixed;
+    left: -220px;
+    top: 0;
+    height: 100%;
+    width: 200px;
+    transition: left 0.3s ease;
+    z-index: 100;
+  }
+
+  .bsb.open {
+    left: 0;
+  }
+}
+
+/* 🔥 HAMBURGER BUTTON */
+.bsb__toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 120;
+  background: #94117A;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  display: none;
+}
+
+/* 🔥 CLOSE BUTTON */
+.bsb__close {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 🔥 OVERLAY */
+.bsb__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 90;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .bsb__toggle {
+    display: block; /* 🔥 show hamburger */
+  }
+
+  .bsb {
+    position: fixed;
+    left: -220px;
+    top: 0;
+    height: 100%;
+    width: 200px;
+    transition: left 0.3s ease;
+    z-index: 100;
+  }
+
+  .bsb.open {
+    left: 0;
+  }
+
+  .bsb__close {
+    display: block;
+  }
+}
+@media (max-width: 768px) {
+  .admin-layout__main {
+    padding: 12px;
+  }
+}
